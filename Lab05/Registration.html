@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Registration Form</title>
+</head>
+<body>
+
+    <div class="login_cont">
+
+        <form class="login-wrapper" id="registrationForm">
+
+            <div class="first-name">
+                <label for="firstName">First Name:</label>
+                <input type="text" id="firstName" class="firstName"
+                    placeholder="First Name" required>
+            </div>
+
+            <div class="last-name">
+                <label for="lastName">Last Name:</label>
+                <input type="text" id="lastName" class="lastName"
+                    placeholder="Last Name" required>
+            </div>
+
+            <div class="gender">
+                <label>Gender:</label>
+
+                <label for="male">
+                    <input type="radio" id="male" name="gender" value="Male" required checked>
+                    Male
+                </label>
+
+                <label for="female">
+                    <input type="radio" id="female" name="gender" value="Female">
+                    Female
+                </label>
+            </div>
+
+            <div class="date">
+                <label for="date">Date:</label>
+                <input type="date" id="date" required >
+            </div>
+
+            <div class="hobbies">
+                <label>Hobbies:</label>
+
+                <div class="hobby-box">
+                    <label>
+                        <input type="checkbox" name="hobbies" value="Playing Cricket">
+                        Playing Cricket
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="hobbies" value="Watching TV">
+                        Watching TV
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="hobbies" value="Reading Books">
+                        Reading Books
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="hobbies" value="Listening Music">
+                        Listening Music
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="hobbies" value="Travelling">
+                        Travelling to New Places
+                    </label>
+                </div>
+            </div>
+
+            <div class="btn">
+                <button type="submit" id="btn">Submit</button>
+            </div>
+
+        </form>
+      
+    </div>
+    <div class="message">
+    </div>
+    <script>
+        
+const form = document.querySelector("#registrationForm");
+const date = document.querySelector("#date");
+const message = document.querySelector(".message");
+const button = document.querySelector("#btn")
+
+// Set date restrictions when the page loads
+const today = new Date();
+const year = today.getFullYear();
+const month = String(today.getMonth() + 1).padStart(2, "0");
+const day = String(today.getDate()).padStart(2, "0");
+
+const currentDate = `${year}-${month}-${day}`;
+
+date.min = "1950-10-01";
+date.max = currentDate;
+date.value = currentDate;
+
+
+// Form submission
+form.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    let firstName = document.querySelector(".firstName").value;
+    let lastName = document.querySelector(".lastName").value;
+
+    let gender = document.querySelector(
+        'input[name="gender"]:checked'
+    ).value;
+
+    let selectedDate = date.value;
+
+    let hobbies = [];
+
+    document.querySelectorAll(
+        'input[name="hobbies"]:checked'
+    ).forEach(function(hobby) {
+        hobbies.push(hobby.value);
+    });
+
+  
+    
+
+    localStorage.setItem("First Name", firstName);
+    localStorage.setItem("Last Name", lastName);
+    localStorage.setItem("Gender", gender);
+    localStorage.setItem("Date", selectedDate);
+    localStorage.setItem("Hobbies", JSON.stringify(hobbies));
+
+    
+    console.log("First Name:", firstName);
+    console.log("Last Name:", lastName)
+    console.log("Gender:", gender);
+    console.log("Date:", selectedDate);
+    console.log("Hobbies:", hobbies);
+
+    alert("Your information has been saved!");
+
+});
+button.addEventListener("click", function(){
+    displayName = "Welcome "+ localStorage.getItem('First Name') + localStorage.getItem('Last Name')
+    message.textContent=displayName;
+    message.style.display="block";
+    })
+    </script>
+
+</body>
+</html>
